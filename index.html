@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Explore DeskCore, a Rust helpdesk for local networks. Try ticket triage in your browser, see how the five apps work together and plan a local trial.">
+<title>DeskCore — IT support for your local network</title>
+<style>
+:root{--night:#08142a;--ink:#101e38;--dim:#53647c;--blue:#155ce6;--line:#dae2ef;--pale:#f4f7fc;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:16px/1.55 'Segoe UI',Arial,sans-serif;background:white}button,input,select{font:inherit;color:inherit}button,a{touch-action:manipulation}a{color:inherit}button{cursor:pointer}a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #479bff;outline-offset:3px}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.1;letter-spacing:-.04em}p{color:var(--dim)}.wrap{width:min(1140px,89%);margin:auto}.dark{background:var(--night);color:white}.logo{display:flex;align-items:center;gap:9px;letter-spacing:-.05em;font-weight:720;font-size:24px;text-decoration:none}.logo svg{width:31px;height:31px}.icon{width:1.15em;height:1.15em;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8;fill:none;flex:none}
+nav,nav div,.actions,.line,.meta,.tools,.flags{display:flex;align-items:center}nav,.line,.tools{justify-content:space-between}header{border-bottom:1px solid #ffffff19}nav{min-height:77px}nav div{gap:32px}nav div a{text-decoration:none;font-size:15px;font-weight:500;color:#c8d6ee}nav div a:hover{color:white}.btn{display:inline-flex;gap:10px;align-items:center;justify-content:center;line-height:1.3;padding:13px 20px;border-radius:8px;background:var(--blue);color:white;border:1px solid transparent;text-decoration:none;font-weight:600;font-size:15px;transition:background .16s}.btn:hover{background:#1048bd}.dark .btn{background:#2568f5}.dark .btn:hover{background:#1756d7}.btn.small{padding:9px 14px;font-size:14px}.btn.ghost{color:var(--ink);border-color:#ccd7e6;background:#fff}.btn.ghost:hover{background:#eef3fc}.dark .ghost{color:#f8fbff;border-color:#415472;background:#ffffff05}.dark .ghost:hover{background:#ffffff12}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;min-height:530px;padding:52px 0 57px}.hero-bg{overflow:hidden;background:radial-gradient(ellipse at 75% 50%,#102957 0%,transparent 53%)}.art{width:116%;margin-left:-6%;display:block}.brow{font:600 12px/1.5 var(--mono);letter-spacing:.105em;text-transform:uppercase;color:var(--blue);display:flex;gap:11px;align-items:center}.hero .brow{color:#98beff;letter-spacing:.08em}.brow:before{content:'';width:24px;height:2px;background:currentColor}.hero .brow:before{width:7px;height:7px;background:#42e9c1;border-radius:50%;box-shadow:0 0 0 5px #26f2d51a;margin-left:4px}h1{font-size:clamp(43px,5.16vw,68px);line-height:1.025;letter-spacing:-.059em;margin:22px 0 21px;font-weight:720}h1 span{color:#6ca9ff;background:linear-gradient(114deg,#5797ff 4%,#78cdff 95%);background-clip:text;-webkit-text-fill-color:transparent}.hero p{font-size:clamp(17px,1.38vw,20px);color:#bfcee6;max-width:455px;line-height:1.55}.actions{gap:12px;flex-wrap:wrap}.hero .actions{margin-top:30px}.hero .btn{min-height:48px}.signal{stroke-dasharray:5 170;animation:flow 5s linear infinite}@keyframes flow{to{stroke-dashoffset:-350}}@media(prefers-reduced-motion:reduce){.signal{animation:none}}
+section{padding:78px 0}#demo{background:var(--pale);padding-top:60px}h2{font-size:clamp(33px,3.3vw,48px);letter-spacing:-.052em;margin:11px 0 13px}.line{align-items:end;gap:20px;flex-wrap:wrap}.line p{max-width:700px}.console{margin-top:29px;background:white;border:1px solid #d5deed;box-shadow:0 18px 42px #102a5e0c,0 3px 7px #102a5e05;border-radius:15px;overflow:hidden}.tools{padding:17px 22px;border-bottom:1px solid var(--line);gap:14px;flex-wrap:wrap}.tools strong,.tools label,.detail .meta,.card .meta{display:flex;align-items:center;gap:9px}.tools strong{font-size:17px;letter-spacing:-.02em}.tools strong svg,.card .meta{color:var(--blue)}.tools label{font-size:14px;color:var(--dim)}select{padding:7px 12px;border-radius:7px;border:1px solid var(--line);background:white;font-weight:600;color:var(--ink)}.work{display:grid;grid-template-columns:37% 1fr;min-height:344px}.list{border-right:1px solid var(--line);background:#fafbfe}.ticket{display:block;text-align:left;background:transparent;width:100%;border:0;border-bottom:1px solid var(--line);padding:18px 22px;box-shadow:inset 3px 0 transparent}.ticket:hover{background:#f0f5ff}.ticket[aria-pressed=true]{background:#eaf2ff;box-shadow:inset 3px 0 var(--blue)}.ticket strong{display:block;font-size:16px;margin:4px 0}.flags{gap:9px;justify-content:space-between}.id,.machine{font:13px/1.55 var(--mono);color:var(--dim)}.tag{font-size:12px;line-height:1.5;font-weight:600;border-radius:5px;padding:2px 8px;background:#e6edf6;color:#435773}.red{background:#ffeded;color:#b52432}.green{background:#dff8ee;color:#086348}.sky{background:#dceaff;color:#144ec2}.detail{padding:28px 32px;min-width:0}.detail h3{margin:14px 0 9px;font-size:25px}.meta{flex-wrap:wrap}.detail p{margin:17px 0 22px}.detail .actions{gap:8px}.log{margin:20px 0 0;border-top:1px solid var(--line);padding-top:14px;font-size:14px;color:var(--dim)}.log div+div{margin-top:6px}.footnote{font-size:14px;margin-top:17px}.empty{padding:23px;font-size:15px}.cards{display:grid;grid-template-columns:repeat(5,1fr);margin-top:35px;gap:24px}.card{border-top:1px solid var(--line);padding:24px 0}.card .icon{height:29px;width:29px;stroke-width:1.6}.card h3{margin:16px 0 8px;font-size:21px}.card p{font-size:15px}.info{display:grid;grid-template-columns:38% 1fr;gap:7%;border-top:1px solid var(--line);padding:65px 0 85px}summary{cursor:pointer;font-weight:600;padding:17px 24px 17px 0;list-style:none;position:relative}summary::-webkit-details-marker{display:none}summary:after{content:'+';color:var(--blue);position:absolute;right:2px;font-size:22px;line-height:1}details[open] summary:after{content:'−'}details{border-bottom:1px solid var(--line)}details p{padding-bottom:19px}code{font-family:var(--mono);font-size:.9em;overflow-wrap:anywhere}footer .wrap{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;padding:26px 0}footer .logo{font-size:20px}footer small{color:#adbfde}.skip{position:fixed;left:4px;top:-100px;padding:12px;background:white;color:var(--ink);z-index:10}.skip:focus{top:5px}
+@media(max-width:1000px){.cards{grid-template-columns:repeat(3,1fr)}.hero{min-height:465px}.art{width:112%;margin-left:-2%}.hero p{max-width:355px}nav div{gap:18px}.wrap{width:91%}.hero .btn{padding:12px 14px}.work{grid-template-columns:40% 1fr}.detail{padding:24px}}
+@media(max-width:800px){.hero{grid-template-columns:1fr;text-align:center;padding-bottom:15px}.hero .brow,.hero .actions{justify-content:center}.hero p{margin:auto;max-width:445px}.art{width:min(100%,475px);margin:18px auto 0}h1{font-size:clamp(43px,8.6vw,60px)}.info{display:block}.info h2{margin-bottom:25px}.cards{gap:16px;grid-template-columns:repeat(2,1fr)}.work{grid-template-columns:1fr}.list{border:0}.ticket{padding:11px 18px}.ticket strong{margin-bottom:0}.ticket .machine{display:none}.ticket .flags{float:right;margin-left:7px}.ticket .id{display:none}.tools{padding:14px 17px}.detail{padding:21px 18px}section,#demo{padding:50px 0}.line{gap:15px}nav div{gap:14px}.tools label{font-size:0;gap:0}select{font-size:14px}.hero-bg{background:radial-gradient(ellipse at 50% 66%,#102957 0%,transparent 62%)}}
+@media(max-width:570px){nav div a:not(.btn){display:none}nav{min-height:65px}.wrap{width:90%}.hero .actions{gap:8px}.hero .btn{font-size:14px;padding:11px 12px;min-height:44px}.hero .brow{font-size:11px}.cards{gap:6px 18px}.card{padding:17px 0}.card p{font-size:14px}.tools strong{font-size:15px}.ticket strong{font-size:14px}.info{padding:44px 0 58px}.tools{gap:8px}.tools strong .icon{display:none}.actions .btn.small{font-size:13px;padding:9px 10px}.detail h3{font-size:22px}.hero{padding-top:45px}.hero p{font-size:16px}.logo{font-size:22px}.line p{font-size:15px}h1{font-size:clamp(33px,10.2vw,53px)}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<g id="mark"><path fill="#55aaff" d="M2 1H14L23 10H16L11 6H7V17L2 22Z"/><path fill="#2778ff" d="M2 23L11 14H17L23 10V15L15 23Z"/></g>
+<path id="arr" d="M5 12h14m-6-6 6 6-6 6"/>
+<path id="reset" d="M3 4v6h6M4 9a8.5 8.5 0 1 1 0 7"/>
+<path id="play" d="M6 4v16l13-8z"/>
+<path id="ticket" d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4ZM15 5v2m0 4v2m0 4v2"/>
+<path id="device" d="M2 4h20v13H2zm10 13v4m-5 0h10M6 11h3l2-3 2 5 2-2h3"/>
+<path id="server" d="M3 4h18v6H3zm0 10h18v6H3zM6 7h.5M6 17h.5"/>
+<path id="admin" d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/>
+<path id="manager" d="M4 21V3h12l4 4v14zM15 3v5h5m-12 4h8m-8 4h5"/>
+</defs></svg>
+<a href="#demo" class="skip">Skip to the demo</a>
+<div class="dark" id="top">
+<header><nav class="wrap" aria-label="Main">
+<a class="logo" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark"/></svg>DeskCore</a>
+<div><a href="#demo">Interactive demo</a><a href="#apps">The apps</a><a href="#faq">FAQ</a><a id="project" class="btn small ghost" href="#trial">Local trial <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#arr"/></svg></a></div>
+</nav></header>
+</div><main><div class="dark"><div class="hero-bg"><div class="wrap hero">
+<div><div class="brow">Rust &nbsp; / &nbsp; v0.4.0 preview</div>
+<h1>IT support for<br>your <span>local network.</span></h1>
+<p>See which PCs are checking in, pick up urgent tickets and hand work to the next technician. DeskCore keeps the records on your own server.</p>
+<div class="actions"><a class="btn" href="#demo"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#play"/></svg>Try the demo</a><a class="btn ghost" href="#apps">Explore the apps <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#arr"/></svg></a></div>
+</div>
+<svg class="art" viewBox="0 0 620 448" role="img" aria-label="Four workstations connected to one DeskCore server on a local network" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="edge" x2="0" y2="1"><stop stop-color="#447df6"/><stop offset="1" stop-color="#112f77"/></linearGradient>
+<linearGradient id="lid" x2=".85" y2="1"><stop stop-color="#2550b8"/><stop offset="1" stop-color="#629fff"/></linearGradient>
+<linearGradient id="slab" x2="1" y2="1"><stop stop-color="#203f84"/><stop offset="1" stop-color="#0d2046"/></linearGradient>
+<linearGradient id="face"><stop stop-color="#1d4090"/><stop offset="1" stop-color="#3770de"/></linearGradient>
+<linearGradient id="glass" x2="1" y2="1"><stop stop-color="#071735"/><stop offset="1" stop-color="#225cc0"/></linearGradient>
+<pattern id="grid" width="72" height="40" patternUnits="userSpaceOnUse"><path d="M0 20 36 0 72 20 36 40Z" fill="none" stroke="#5496ff" stroke-opacity=".25" stroke-width=".7"/><circle cx="36" cy="0" r="1.55" fill="#85baff"/></pattern>
+<radialGradient id="vignette"><stop stop-color="white"/><stop offset=".68" stop-color="white" stop-opacity=".8"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+<mask id="fade"><rect width="620" height="448" fill="url(#vignette)"/></mask>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
+<path id="trace" d="M110 144 310 255 510 144M110 366 310 255 510 366"/>
+<g id="station" stroke-linejoin="round">
+<path d="M-77 0v9L0 52 77 9V0" fill="#102757" stroke="#3260ae"/>
+<path d="M-77 0 0-43 77 0 0 43Z" fill="url(#slab)" stroke="#5088df"/>
+<path d="M-55 1 0 31 54 1" fill="none" stroke="#4080e7" opacity=".45"/>
+<path d="M-17 3 0-6 17 3 0 13Z" fill="#669dff" stroke="#8fcdff"/>
+<path d="M-7-16V2L4 8V-13" fill="url(#edge)" stroke="#8abaff"/>
+<g transform="matrix(1 .54 0 1 0 -8)">
+<path d="M-38-57 -32-64H41V-9L35-2" fill="#2553a8" stroke="#75acff"/>
+<rect x="-38" y="-58" width="74" height="56" rx="3" fill="#224797" stroke="#9bcaff" stroke-width="1.5"/>
+<rect x="-33" y="-53" width="64" height="43" rx="1" fill="url(#glass)" stroke="#588df5"/>
+<path d="M-24-31H-12L-7-40 0-22 6-34 9-31H21" stroke="#54f7df" stroke-width="2" fill="none"/>
+<circle cx="0" cy="-6" r="1.5" fill="#9be9ff"/></g>
+<path d="M-45 3 -33-4 10 20 -2 27Z" fill="#396cc4" stroke="#88baff"/>
+<path d="M-36 3 -3 21" stroke="#9acaff" stroke-width="3" stroke-dasharray="2 2"/>
+</g>
+<g id="unit" stroke-linejoin="round">
+<path d="M-87-4V19L0 67 87 19V-4Z" fill="url(#face)" stroke="#649dff"/>
+<path d="M0 42V67L87 19V-4Z" fill="#123172" stroke="#5996ff"/>
+<path d="M-87-4 0-52 87-4 0 44Z" fill="url(#lid)" stroke="#92caff" stroke-width="1.5"/>
+<path d="M-78 13 -34 37" stroke="#0c2760" stroke-width="7"/>
+<path d="M-78 12 -34 36" stroke="#66ceff" stroke-width="2" stroke-dasharray="2 3"/>
+<path d="M12 49 73 15" stroke="#0a1b40" stroke-width="8"/>
+<path d="M13 49 73 15" stroke="#2769c6" stroke-width="1.7"/>
+<g fill="#66ffe2"><ellipse cx="-20" cy="44" rx="2.5" ry="3"/><ellipse cx="-11" cy="49" rx="2.5" ry="3"/></g>
+</g>
+</defs>
+<rect width="620" height="448" fill="url(#grid)" mask="url(#fade)" opacity=".81"/>
+<g fill="none" stroke-linejoin="round">
+<path d="M31 255 310 100 589 255 310 410Z" stroke="#376bc4" stroke-dasharray="3 7"/>
+<use href="#trace" stroke="#1e75ff" stroke-width="10" filter="url(#glow)"/>
+<use href="#trace" stroke="#63bcff" stroke-width="2"/>
+<use href="#trace" class="signal" stroke="#d7ffff" stroke-linecap="round" stroke-width="4"/>
+</g>
+<g fill="#071d45" stroke="#64caff" stroke-width="2"><circle cx="190" cy="188" r="4"/><circle cx="430" cy="188" r="4"/><circle cx="190" cy="322" r="4"/><circle cx="430" cy="322" r="4"/></g>
+<use href="#station" transform="translate(110 144)"/>
+<use href="#station" transform="translate(510 144) scale(-1 1)"/>
+<use href="#station" transform="translate(110 366)"/>
+<use href="#station" transform="translate(510 366) scale(-1 1)"/>
+<path d="M196 255 310 192 424 255 310 318Z" fill="#2761de" filter="url(#glow)"/>
+<path d="M196 255 310 192 424 255 310 318Z" fill="#132a5d" stroke="#72bbff" stroke-width="2"/>
+<g transform="translate(310 232)">
+<use href="#unit"/><use href="#unit" y="-34"/><use href="#unit" y="-68"/><use href="#unit" y="-102"/>
+<g transform="matrix(2.1 1.16 -2.1 1.16 0 -134)" fill="white"><path d="M2 1H14L23 10H16L11 6H7V17L2 22Z"/><path d="M2 23L11 14H17L23 10V15L15 23Z"/></g>
+</g>
+</svg>
+</div></div></div>
+<section id="demo"><div class="wrap">
+<div class="line"><div><div class="brow">Interactive demo</div><h2>Take a ticket.</h2>
+<p>Pick a request, assign it to yourself, then close it or return it to the queue.</p></div>
+<button class="btn ghost small" id="restart"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><use href="#reset"/></svg>Reset demo</button></div>
+<noscript><p>Enable JavaScript to try the sample queue. The overview and local trial guide below work without it.</p></noscript>
+<div class="console" hidden id="console">
+<div class="tools"><strong><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#ticket"/></svg>Ticket queue <span class="tag" id="count"></span></strong>
+<label>Show <select id="filter"><option>All</option><option>Open</option><option>Unassigned</option><option>Mine</option><option>Urgent</option><option>Closed</option></select></label></div>
+<div class="work"><div class="list" id="list" aria-label="Sample tickets"></div><div class="detail" id="detail" aria-live="polite"></div></div>
+</div>
+<p class="footnote">This browser demo uses fictional tickets. Changes stay in this tab and disappear on reload.</p>
+</div></section>
+<section id="apps"><div class="wrap"><div class="brow">How it works</div><h2>Five apps, one ticket history.</h2>
+<p>Each workstation reports to a local server. The support team can see the machine name and IP alongside each request.</p>
+<div class="cards">
+<article class="card"><div class="meta"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#device"/></svg></div><h3>Agent</h3><p>Reports the host, OS and boot time every 15 seconds.</p></article>
+<article class="card"><div class="meta"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#ticket"/></svg></div><h3>Client</h3><p>Employees describe a problem, read replies and reopen tickets.</p></article>
+<article class="card"><div class="meta"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#server"/></svg></div><h3>Server</h3><p>Stores device records, tickets and activity on the IT team’s machine.</p></article>
+<article class="card"><div class="meta"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#admin"/></svg></div><h3>Admin</h3><p>Technicians claim tickets, adjust priority and reply to employees.</p></article>
+<article class="card"><div class="meta"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#manager"/></svg></div><h3>Manager</h3><p>IT leads review service activity and create backups on the server.</p></article>
+</div></div></section>
+<div class="wrap info" id="faq"><div><div class="brow">Before you start</div><h2>Local trial FAQ</h2><p>Version 0.4.0 is an evaluation build. Use sample records on an isolated machine.</p></div>
+<div>
+<details open id="trial"><summary>How do I try the desktop apps?</summary><p>If you have a verified Windows x64 trial package, extract all five apps together. Run <code>START-LOCAL.cmd</code> to start a loopback session. Create a sample request in Client, claim it in Admin and check the activity in Manager. This website contains only the browser demo.</p></details>
+<details><summary>What if a computer stops checking in?</summary><p>After 50 seconds without a report, DeskCore marks the Agent as no longer reporting. A PC could still be running with a network problem. The Agent account can also differ from the person using the desktop.</p></details>
+<details><summary>Which systems and languages can I use?</summary><p>The trial targets Windows 10 and 11 x64. Server and Agent also have Linux x64 builds. Switch the desktop interface between English and Vietnamese, or choose a light, dark or hybrid theme.</p></details>
+<details><summary>Can I deploy this across the company?</summary><p>Use this preview for evaluation only. Local JSON records are unencrypted at rest. Recovery and performance at fleet scale still need testing. Active Directory, remote desktop and power controls are outside the current live workflow.</p></details>
+</div></div>
+</main>
+<footer class="dark"><div class="wrap"><a class="logo" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark"/></svg>DeskCore</a><small>Built in Rust &nbsp; / &nbsp; v0.4.0 preview</small><a href="#top">Back to top ↑</a></div></footer>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const select = byId('filter');
+const link = byId('project');
+const gh = location.hostname.match(/^([a-z0-9-]+)\.github\.io$/i);
+const repo = location.pathname.split('/')[1];
+if (gh && /^[\w.-]+$/.test(repo) && !repo.endsWith('.html')) {
+  link.href = 'https://github.com/' + gh[1] + '/' + repo;
+  link.firstChild.nodeValue = 'View on GitHub ';
+} else {
+  link.addEventListener('click', () => {byId('trial').open = true});
+}
+let tickets, current;
+function reset() {
+  tickets = [
+    {id:1043, title:'Shipping labels won’t print',host:'WH-04',ip:'192.0.2.14',urgent:true,owner:'',note:'The label printer stopped after the first batch. Three orders are waiting at the packing station.'},
+    {id:1042, title:'Shared drive missing',host:'FIN-02',ip:'192.0.2.21',urgent:false,owner:'You',note:'I can open the payroll folder by typing its path, but the shortcut disappeared after sign-in.'},
+    {id:1041, title:'Meeting room display flickers',host:'ROOM-03',ip:'192.0.2.32',urgent:false,owner:'',note:'The projector flickers when we connect a laptop to the room dock.'},
+    {id:1040, title:'Headset has no audio',host:'OPS-07',ip:'192.0.2.47',urgent:false,owner:'You',closed:true,note:'Switching the default audio output fixed the headset. Thank you!'}
+  ];
+  for (const t of tickets) {
+    t.log = ['Request received from ' + t.host];
+    if (t.owner) t.log.unshift('You claimed the ticket.');
+    if (t.closed) t.log.unshift('You closed the ticket.');
+  }
+  select.value='All';
+  current=tickets[0].id;
+  draw();
+}
+function matches(t) {
+  switch(select.value) {
+    case 'All':return true;
+    case 'Open':return !t.closed;
+    case 'Unassigned':return !t.closed && !t.owner;
+    case 'Mine':return !t.closed && t.owner==='You';
+    case 'Urgent':return !t.closed && t.urgent;
+    case 'Closed':return t.closed;
+  }
+}
+function draw(message='') {
+  const subset = tickets.filter(matches);
+  if (!['All','Closed'].includes(select.value)) subset.sort((a,b)=>Number(b.urgent)-Number(a.urgent)||a.id-b.id);
+  const item = subset.find(t=>t.id===current) || subset[0];
+  current = item?.id;
+  byId('count').textContent = subset.length;
+  const list = byId('list'), pane=byId('detail');
+  list.replaceChildren();
+  for(const t of subset) {
+    const row=document.createElement('button');
+    row.className='ticket';
+    row.setAttribute('aria-pressed',String(current===t.id));
+    const tag = t.closed ? '<span class="tag green">Closed</span>' : t.urgent ? '<span class="tag red">Urgent</span>' : '<span class="tag">Normal</span>';
+    row.innerHTML='<span class="flags"><span class="id">#'+t.id+'</span>'+tag+'</span><strong>'+t.title+'</strong><span class="machine">'+t.host+' · '+(t.closed?'Closed':t.owner?'Assigned to you':'Unassigned')+'</span>';
+    row.onclick=()=>{ current=t.id; draw(); list.querySelector('[aria-pressed=true]').focus({preventScroll:true}); };
+    list.append(row);
+  }
+  pane.replaceChildren();
+  if (message) {
+    const notice=document.createElement('p');
+    notice.className='tag green';
+    notice.textContent=message;
+    pane.append(notice);
+  }
+  function action(title,handler,primary=false) {
+    const button = document.createElement('button');
+    button.textContent=title;
+    button.className='btn small'+(primary?'':' ghost');
+    button.onclick=handler;
+    buttons.append(button);
+  }
+  const buttons=document.createElement('div');
+  buttons.className='actions';
+  if(!item) {
+    list.innerHTML='<p class="empty">No tickets match this filter.</p>';
+    action('Show all tickets',()=>{select.value='All';draw();select.focus()});
+    pane.append(buttons);
+    return;
+  }
+  const state = item.closed?'Closed':item.owner?'Assigned to you':'Unassigned';
+  pane.insertAdjacentHTML('beforeend','<div class="meta"><span class="id">#'+item.id+'</span><span class="tag sky">'+state+'</span><span class="tag '+(item.urgent?'red':'')+'">'+(item.urgent?'Urgent':'Normal')+'</span></div><h3>'+item.title+'</h3><div class="machine">'+item.host+' &nbsp; / &nbsp; '+item.ip+'</div><p>'+item.note+'</p>');
+  function change(values,entry) {
+    Object.assign(item,values);
+    item.log.unshift(entry);
+    draw(matches(item)?'':'#'+item.id+' · '+entry+' This ticket has left the current view.');
+    const target = pane.querySelector('button') || select;
+    target.focus({preventScroll:true});
+  }
+  if (item.closed) action('Reopen',()=>change({closed:false,owner:''},'You reopened the ticket.'),true);
+  else if(!item.owner) action('Assign to me',()=>change({owner:'You'},'You claimed the ticket.'),true);
+  else {
+    action('Close ticket',()=>change({closed:true},'You closed the ticket.'),true);
+    action(item.urgent?'Mark normal':'Mark urgent',()=>change({urgent:!item.urgent},'You changed priority to '+(item.urgent?'normal.':'urgent.')));
+    action('Return to queue',()=>change({owner:''},'You returned the ticket to the queue.'));
+  }
+  pane.append(buttons);
+  const log=document.createElement('div');
+  log.className='log';
+  for(const entry of item.log.slice(0,3)) {
+    const line=document.createElement('div');
+    line.textContent=entry;
+    log.append(line);
+  }
+  pane.append(log);
+}
+select.onchange=()=>draw();
+byId('restart').onclick=reset;
+reset();
+byId('console').hidden=false;
+</script>
+</body>
+</html>
