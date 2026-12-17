@@ -1,106 +1,123 @@
 # DeskCore
 
-**Device check-ins and support tickets for local IT teams**
+**Workstation inventory and support tickets for local IT teams**
 
-Rust · v0.4.0 preview · Windows and Linux x64 · English and Vietnamese
+[Try the interactive demo](https://phungquocduy2005-beep.github.io/DeskCore/#inventory) · [Download releases](https://github.com/phungquocduy2005-beep/DeskCore/releases) · [Installation](#installation) · [Roadmap](#roadmap)
 
-[Try the demo](#download) · [Screenshots](#screenshots) · [Installation](#installation) · [Roadmap](#roadmap)
+**v0.1.1** · Rust · Windows and Linux x64 · English and Vietnamese
 
 ## Overview
 
-When an employee reports a printer problem, the first question is often “Which computer are you using?” DeskCore attaches the workstation name and IP address from the latest Agent report to each new ticket. Technicians can start troubleshooting immediately and pass the request to a colleague without losing the conversation.
+DeskCore connects support tickets to the PCs that generated them. When an employee reports a problem, the technician can see the workstation name and IP address, review its last inventory and follow the conversation through to resolution.
 
-This repository contains the English project website and a browser demo. The desktop suite runs separately on your local network.
+The desktop suite runs on your LAN. This repository contains the English website and an interactive demo with fictional records.
 
-> **Preview status** — Use fictional records on an isolated test machine. The desktop suite has not been validated for production use.
+> **New in v0.1.1** — Search device inventory and export a single PC, the filtered results or the full list to Excel or CSV.
 
 ## Features
 
-- **Device monitoring** — See when each Agent last checked in, along with the operating system and reported boot time.
-- **Ticket triage** — Filter by status, ownership or urgency. Search by ticket number, device, IP address or reply text.
-- **Team handoffs** — Claim a request, adjust its priority or return it to the queue. The server records each change and preserves the conversation.
-- **Employee follow-up** — Read replies, add context and reopen a ticket if the problem returns.
-- **Activity and backups** — Review recent events and create a local backup of server records.
-- **Desktop preferences** — Switch between English and Vietnamese and choose a light, dark or hybrid theme.
+| Area | What you can do |
+| --- | --- |
+| Workstations | Search by hostname, IP, device ID, OS, CPU, GPU or Office product. Compare the last Agent check-in with the last inventory report. |
+| Activation | Review Windows edition, release, build and activation details. Inspect Office versions, license states and channels where the local providers report them. |
+| Hardware | Check the computer model, processor, memory, storage and graphics adapters. Read available temperatures in °C. |
+| Reports | Export an Excel workbook with **Inventory**, **Office** and **Sensors** sheets, or a UTF-8 CSV with one row per PC. |
+| Support | Create tickets, assign ownership, change priority, reply, return requests to the queue and reopen closed tickets. |
+| Administration | Review activity and create record backups. Switch between English and Vietnamese or choose a light, dark or hybrid theme. |
 
 ## Screenshots
 
-These views come from the v0.4.0 desktop interface running with sample records.
+The following desktop views use fictional devices and tickets.
 
-### Admin overview
+### Inventory
 
-Check device reports, urgent requests and recent activity in one view.
+Search the fleet and select a row to open a workstation. The list shown on screen determines which devices are exported.
 
-![DeskCore Admin overview in the hybrid theme showing three devices and an urgent printer ticket](assets/overview.png)
+![Inventory showing two Windows PCs and a device awaiting its first report](assets/inventory.png)
 
-### Ticket details
+### Workstation details
 
-Review the affected workstation and conversation before changing priority, returning the ticket to the queue or closing it.
+Review the last reported activation states and hardware readings together. Export from this view to create a single-device report.
 
-![Dark theme showing an assigned printer ticket with a technician reply and ownership controls](assets/ticket.png)
+![Device details showing Windows and Microsoft 365 activation alongside CPU, memory, storage and temperature readings](assets/device.png)
+
+<details>
+<summary>View the helpdesk dashboard and ticket conversation</summary>
+
+![Admin dashboard with device check-ins and an urgent ticket](assets/overview.png)
+
+![Ticket details and ownership controls in dark mode](assets/ticket.png)
+
+</details>
 
 ## Architecture
 
-Four applications connect to DeskCore Server over TLS. The server checks each profile’s role and stores records locally in JSON files.
+The server stores device records, support conversations and recent activity locally. The other four apps connect over TLS with role-specific profiles.
 
-| Component | Responsibility | Preview platforms |
+| Component | Role | Platforms |
 | --- | --- | --- |
-| **Server** | Manages profiles, device records, ticket history and backups | Windows, Linux |
-| **Agent** | Reports workstation details every 15 seconds | Windows, Linux |
-| **Client** | Lets employees submit and follow requests from their workstation | Windows |
-| **Admin** | Gives technicians a shared queue and device inventory | Windows |
-| **Manager** | Shows service activity and starts record backups | Windows |
+| Server | Stores the latest inventory, checks permissions and manages tickets | Windows, Linux |
+| Agent | Sends check-ins every 15 seconds and collects inventory at startup and roughly every five minutes | Windows, Linux |
+| Client | Lets employees submit requests and follow replies for their device | Windows |
+| Admin | Handles tickets, reviews devices and exports inventory | Windows |
+| Manager | Reviews device reports, exports inventory and creates backups | Windows |
 
-After 50 seconds without a check-in, DeskCore flags the Agent as no longer reporting. The computer may still be running. The account running the Agent can also differ from the person signed in to the desktop.
+### How to read a report
+
+- **Agent not reporting** means more than 50 seconds have passed since the last check-in. Power state and interactive login are unverified.
+- **Unknown** means a licensing state could not be confirmed. A retail or volume SKU describes the product. It does not prove activation. Microsoft 365 results depend on the current user context and access to signed Microsoft diagnostics.
+- **N/A** means a reading is unavailable or does not apply. Windows activation checks run only on Windows. Sensor coverage depends on the device and installed providers. An ACPI zone may measure a different location from the CPU.
+- Inventory reports exclude product keys, license IDs and Microsoft 365 email addresses. Device names, IPs and system details remain sensitive. Keep local data, profiles, backups and exports private.
 
 ## Installation
 
-### Windows x64 · Single-machine trial
+### Windows x64
 
-The portable preview includes all five applications. It was cross-compiled on Linux, is unsigned and has not been verified on a native Windows installation.
+1. Download and verify the Windows archive from [Releases](https://github.com/phungquocduy2005-beep/DeskCore/releases). Extract all five applications into one directory.
+2. Start `START-LOCAL.cmd` on an isolated test machine. Keep both consoles open.
+3. In **Admin** or **Manager**, select **Inventory** and wait for the initial report. Search for an Office product or CPU, or select a PC for details.
+4. Choose **Export Excel** or **Export CSV**. Use **Open folder** to locate the report on the exporting computer.
+5. Close the three desktop windows and press Ctrl+C in both consoles when finished.
 
-1. Verify the package source and extract the entire archive into one folder.
-2. Run `START-LOCAL.cmd`. Keep the Server and Agent consoles open during the trial.
-3. Create a sample request in **Client**. In **Admin**, select **Unassigned**, open the request and choose **Assign to me**.
-4. Send a reply, verify it in **Client**, then return the request to the queue. Check **Manager** for the activity record.
-5. Close the desktop windows and press Ctrl+C in each console to stop the trial.
+The launcher uses loopback at `127.0.0.1:9477`. Local trial reports are in `%LOCALAPPDATA%\DeskCore\Trial-011\exports`.
 
-The launcher binds to `127.0.0.1:9477` and stores trial data under `%LOCALAPPDATA%\DeskCore\Trial-040`.
+### Linux x64
 
-### Linux x64 · Server and Agent
-
-The Linux package requires glibc 2.34 or later and libgcc_s. From the extracted directory, start the server as a regular user.
+Use the Linux archive on a compatible system with glibc 2.39 or later and libgcc_s. From the extracted directory, run the following as a regular user.
 
 ```sh
-export DESKCORE_HOME="$HOME/.local/share/deskcore-trial-040"
+export DESKCORE_HOME="$HOME/.local/share/deskcore-trial-011"
 ./deskcore-server
 ```
 
-In a second terminal, open the same directory and send one check-in.
+Open a second terminal in the same directory to send one report.
 
 ```sh
-export DESKCORE_HOME="$HOME/.local/share/deskcore-trial-040"
+export DESKCORE_HOME="$HOME/.local/share/deskcore-trial-011"
 ./deskcore-agent --once
 ```
 
-Keep profiles, records and backups private. Local JSON files are unencrypted on disk.
+Omit `--once` to keep Agent running. Linux hardware details depend on the available system interfaces.
+
+### Upgrading
+
+Stop the previous server and back up its private data directory. Install the matching Server, Agent and desktop apps. The local launcher uses a fresh trial directory and leaves earlier trials untouched. Existing records do not require hardware fields. The new Agent supplies them on its next successful inventory report.
 
 ## Download
 
-**Browser demo** — Download [index.html](index.html) using GitHub’s **Download raw file** button, then open it in your browser. Select **Try the demo** to work through a fictional ticket. Reload the page to reset the queue.
+- **[Windows and Linux builds](https://github.com/phungquocduy2005-beep/DeskCore/releases)** — Select the archive for your platform under the release assets.
+- **[Interactive demo and sample reports](https://phungquocduy2005-beep.github.io/DeskCore/#inventory)** — Explore three fictional PCs or download the sample workbook and CSV. No installation is required.
 
-**Desktop preview** — The Windows and Linux packages are distributed separately. This website repository contains no desktop binaries or Rust source archive.
+> **Evaluation build** — The Windows binaries were cross-compiled, are unsigned and still need a native Windows trial. Local JSON files and reports are unencrypted. Use isolated systems and test data until deployment and recovery have been validated.
 
 ## Roadmap
 
-The following items are under consideration for future releases.
-
-- [ ] Group workstations by department and expand dashboard statistics.
-- [ ] Notify technicians when new requests arrive.
-- [ ] Export reports to CSV and Excel.
-- [ ] Add a Windows service for Agent, a system tray client and an MSI installer.
-- [ ] Test backup recovery and measure performance with 50–200 devices.
+- [x] Workstation inventory and Excel/CSV exports
+- [ ] Department groups and device history
+- [ ] Ticket notifications
+- [ ] Windows service and MSI packaging
+- [ ] Backup recovery tests and load testing with 50–200 endpoints
 
 ## License
 
-No license has been specified for this repository. Contact the maintainer before reusing or redistributing the project materials.
+No project license has been specified. Contact the maintainer before reusing or redistributing project materials.
